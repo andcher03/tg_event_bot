@@ -209,7 +209,7 @@ def format_message(values):
 
     def render(fields):
         details = "\n\n".join(f"{label}: {value}" for label, value in zip(LABELS, fields))
-        return details + footer
+        return f"Добавлено новое мероприятие!\n\n{details}{footer}"
 
     message = render(values)
     if len(message) <= TELEGRAM_TEXT_LIMIT:
