@@ -1,0 +1,21 @@
+[Unit]
+Description=Publish Google Sheets events to Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tg-event-bot
+Group=tg-event-bot
+WorkingDirectory=/opt/tg-event-bot
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/tg-event-bot/.venv/bin/python /opt/tg-event-bot/bot.py --env-file /etc/tg-event-bot/bot.env
+StateDirectory=tg-event-bot
+StateDirectoryMode=0750
+UMask=0077
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

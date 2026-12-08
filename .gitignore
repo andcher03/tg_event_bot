@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+service-account*.json
+*.sqlite3*
+/events.json
+/.events.json.*
+*.lock
+.venv/
+__pycache__/
+.DS_Store
