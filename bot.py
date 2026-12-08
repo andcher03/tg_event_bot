@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Publish new events from Google Sheets to one Telegram supergroup."""
 
 import argparse
 from collections import Counter

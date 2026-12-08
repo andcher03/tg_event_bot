@@ -16,7 +16,7 @@ key="$HOME/.ssh/tg-event-bot-actions"
 
 ssh-keygen -t ed25519 -C tg-event-bot-actions -f "$key" -N ''
 ssh -p "$port" "$admin" 'mkdir -p -m 700 "$HOME/tg-event-install"'
-scp -p -P "$port" .env tg-event-bot.service "$key.pub" "$admin:tg-event-install/"
+scp -p -P "$port" .env tg-event-bot.service "$key.pub" "${admin}:tg-event-install/"
 ssh -t -p "$port" "$admin"
 ```
 
@@ -82,7 +82,7 @@ exit
 
 При первой установке сервис запустит GitHub Actions.
 
-Если бот уже отправлял анонсы с Mac, остановите локальный запуск и перенесите `events.json` перед первым деплоем. Так сервер продолжит с прежней очередью. На Mac выполните `scp -p -P "$port" events.json "$admin:tg-event-install/"`. На сервере выполните `sudo install -m 0600 -o tg-event-bot -g tg-event-bot ~/tg-event-install/events.json /var/lib/tg-event-bot/events.json`.
+Если бот уже отправлял анонсы с Mac, остановите локальный запуск и перенесите `events.json` перед первым деплоем. Так сервер продолжит с прежней очередью. На Mac выполните `scp -p -P "$port" events.json "${admin}:tg-event-install/"`. На сервере выполните `sudo install -m 0600 -o tg-event-bot -g tg-event-bot ~/tg-event-install/events.json /var/lib/tg-event-bot/events.json`.
 
 ## 3. На Mac — проверьте SSH и заполните GitHub Secrets
 
