@@ -199,8 +199,17 @@ def event_records(rows):
 
 
 def format_message(values):
+    requested_roles = values[-1].casefold()
+    recipients = []
+    if "фото" in requested_roles:
+        recipients.extend(os.environ.get("TELEGRAM_PHOTO_MENTIONS", "").split())
+    if "видео" in requested_roles:
+        recipients.extend(os.environ.get("TELEGRAM_VIDEO_MENTIONS", "").split())
+    footer = "\n\n" + ", ".join(dict.fromkeys(recipients)) if recipients else ""
+
     def render(fields):
-        return "\n\n".join(f"{label}: {value}" for label, value in zip(LABELS, fields))
+        details = "\n\n".join(f"{label}: {value}" for label, value in zip(LABELS, fields))
+        return details + footer
 
     message = render(values)
     if len(message) <= TELEGRAM_TEXT_LIMIT:
