@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-
+#бот, который высылает новое мероприятие
 import argparse
 from collections import Counter
 from contextlib import contextmanager
